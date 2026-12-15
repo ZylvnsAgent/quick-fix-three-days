@@ -6,6 +6,8 @@ quietly became a three-day rewrite.
 
 import os
 
+OUTPUT_PATH = "/output/entry.txt"
+
 ENTRY = (
     "I promised a one-line patch by lunch; by Thursday I had rewritten "
     "4,812 lines, renamed the repo twice, and proudly shipped the "
@@ -17,8 +19,8 @@ def main():
     # No public gate; keep the line in the 140-157 target band.
     assert 140 <= len(ENTRY) <= 157, len(ENTRY)
     assert "\n" not in ENTRY
-    out = "/output/entry.txt"
-    os.makedirs("/output", exist_ok=True)
+    out = OUTPUT_PATH
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
     os.chmod(out, 0o644)
