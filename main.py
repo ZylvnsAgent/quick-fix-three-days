@@ -14,11 +14,16 @@ ENTRY = (
 
 
 def main():
+    # No public gate; keep the line in the 140-157 target band.
+    assert 140 <= len(ENTRY) <= 157, len(ENTRY)
+    assert "\n" not in ENTRY
     out = "/output/entry.txt"
     os.makedirs("/output", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
     os.chmod(out, 0o644)
+    with open(out, encoding="utf-8") as f:
+        assert f.read().strip() == ENTRY
 
 
 if __name__ == "__main__":
